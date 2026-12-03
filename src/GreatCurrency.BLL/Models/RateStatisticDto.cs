@@ -68,6 +68,26 @@
         public List<TimeRates> bestRubSellRates { get; set; }
 
 		/// <summary>
+		/// CNY buy percent static.
+		/// </summary>
+		public int CNYBuyStatistic { get; set; }
+
+		/// <summary>
+		/// Times whith best CNY buy rates.
+		/// </summary>
+		public List<TimeRates> bestCNYBuyRates { get; set; }
+
+		/// <summary>
+		/// CNY sell percent static.
+		/// </summary>
+		public int CNYSellStatistic { get; set; }
+
+		/// <summary>
+		/// Times whith best CNY sell rates.
+		/// </summary>
+		public List<TimeRates> bestCNYSellRates { get; set; }
+
+		/// <summary>
 		/// EUR/USD buy converting percent static.
 		/// </summary>
 		public int EURUSDBuyStatistic { get; set; }

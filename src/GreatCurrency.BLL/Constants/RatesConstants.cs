@@ -18,6 +18,11 @@
         public const string RUB = "RUB";
 
 		/// <summary>
+		/// CNY
+		/// </summary>
+		public const string CNY = "CNY";
+
+		/// <summary>
 		/// EURUSD
 		/// </summary>
 		public const string EURUSD = "EURUSD";
