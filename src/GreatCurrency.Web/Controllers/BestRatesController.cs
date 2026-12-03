@@ -92,6 +92,8 @@ namespace GreatCurrency.Web.Controllers
 					EURSaleRate = rate.EURSaleRate,
 					RUBBuyRate = rate.RUBBuyRate,
 					RUBSaleRate = rate.RUBSaleRate,
+					CNYBuyRate = rate.CNYBuyRate,
+					CNYSellRate = rate.CNYSellRate,
 					EURUSDBuyRate = rate.EURUSDBuyRate,
 					EURUSDSellRate = rate.EURUSDSellRate,
 					USDRUBBuyRate = rate.USDRUBBuyRate,

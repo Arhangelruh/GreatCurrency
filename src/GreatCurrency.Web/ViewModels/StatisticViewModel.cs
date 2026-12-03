@@ -70,6 +70,26 @@ namespace GreatCurrency.Web.ViewModels
 		public List<TimeRates> bestRubSellRates { get; set; }
 
 		/// <summary>
+		/// CNY buy percent statistic.
+		/// </summary>
+		public int CNYBuyStatistic { get; set; }
+
+		/// <summary>
+		/// Best CNY buy rates times.
+		/// </summary>
+		public List<TimeRates> bestCNYBuyRates { get; set; }
+
+		/// <summary>
+		/// CNY sell percent statistic.
+		/// </summary>
+		public int CNYSellStatistic { get; set; }
+
+		/// <summary>
+		/// Best CNY sell rates times.
+		/// </summary>
+		public List<TimeRates> bestCNYSellRates { get; set; }
+
+		/// <summary>
 		/// EUR/USD buy rate percent statistic.
 		/// </summary>
 		public int EURUSDBuyStatistic { get; set; }
