@@ -92,16 +92,10 @@ namespace GreatCurrency.BLL.Services
 									var USDrates = currency.rates.FirstOrDefault(c => c.currency.code == RatesConstant.USD);
 									var EURrates = currency.rates.FirstOrDefault(c => c.currency.code == RatesConstant.EUR);
 									var RUBrates = currency.rates.FirstOrDefault(c => c.currency.code == RatesConstant.RUB);
+									var CNYrates = currency.rates.FirstOrDefault(c => c.currency.code == RatesConstant.CNY);
 									var EURUSDrates = currency.rates.FirstOrDefault(c => c.currency.code == RatesConstant.EURUSD);
 									var USDRUBrates = currency.rates.FirstOrDefault(c => c.currency.code == RatesConstant.USDRUB);
-									var EURRUBrates = currency.rates.FirstOrDefault(c => c.currency.code == RatesConstant.EURRUB);
-
-									var EURUSDBuyRate = EURUSDrates == null ? 0 : EURUSDrates.rate_buy;
-									var EURUSDSellRate = EURUSDrates == null ? 0 : EURUSDrates.rate_sell;
-									var USDRUBBuyRate = USDRUBrates == null ? 0 : USDRUBrates.rate_buy;
-									var USDRUBSellRate = USDRUBrates == null ? 0 : USDRUBrates.rate_sell;
-									var EURRUBBuyRate = EURUSDrates == null ? 0 : EURUSDrates.rate_buy;
-									var EURRUBSellRate = EURUSDrates == null ? 0 : EURUSDrates.rate_sell;
+									var EURRUBrates = currency.rates.FirstOrDefault(c => c.currency.code == RatesConstant.EURRUB);									
 
 									var newSCCurrency = new CSCurrencyDto
 									{
@@ -113,6 +107,8 @@ namespace GreatCurrency.BLL.Services
 										EURSaleRate = EURrates.rate_sell,
 										RUBBuyRate = RUBrates.rate_buy,
 										RUBSaleRate = RUBrates.rate_sell,
+										CNYBuyRate = CNYrates == null ? 0 : CNYrates.rate_buy,
+										CNYSellRate = CNYrates == null ? 0 : CNYrates.rate_sell,
 										EURUSDBuyRate = EURUSDrates == null ? 0 : EURUSDrates.rate_buy,
 										EURUSDSellRate = EURUSDrates == null ? 0 : EURUSDrates.rate_sell,
 										USDRUBBuyRate = USDRUBrates == null ? 0 : USDRUBrates.rate_buy,
@@ -149,6 +145,7 @@ namespace GreatCurrency.BLL.Services
 							var USDrates = currency.rates.FirstOrDefault(c => c.currency.code == RatesConstant.USD);
 							var EURrates = currency.rates.FirstOrDefault(c => c.currency.code == RatesConstant.EUR);
 							var RUBrates = currency.rates.FirstOrDefault(c => c.currency.code == RatesConstant.RUB);
+							var CNYrates = currency.rates.FirstOrDefault(c => c.currency.code == RatesConstant.CNY);
 							var EURUSDrates = currency.rates.FirstOrDefault(c => c.currency.code == RatesConstant.EURUSD);
 							var USDRUBrates = currency.rates.FirstOrDefault(c => c.currency.code == RatesConstant.USDRUB);
 							var EURRUBrates = currency.rates.FirstOrDefault(c => c.currency.code == RatesConstant.EURRUB);
@@ -161,6 +158,8 @@ namespace GreatCurrency.BLL.Services
 								EURSaleRate = EURrates == null ? 0 : EURrates.rate_sell,
 								RUBBuyRate = RUBrates == null ? 0 : RUBrates.rate_buy,
 								RUBSaleRate = RUBrates == null ? 0 : RUBrates.rate_sell,
+								CNYBuyRate = CNYrates == null ? 0 : CNYrates.rate_buy,
+								CNYSellRate = CNYrates == null ? 0 : CNYrates.rate_sell,
 								EURUSDBuyRate = EURUSDrates == null ? 0 : EURUSDrates.rate_buy,
 								EURUSDSellRate = EURUSDrates == null ? 0 : EURUSDrates.rate_sell,
 								USDRUBBuyRate = USDRUBrates == null ? 0 : USDRUBrates.rate_buy,
@@ -179,6 +178,8 @@ namespace GreatCurrency.BLL.Services
 								EURSaleRate = EURrates == null ? 0 : EURrates.rate_sell,
 								RUBBuyRate = RUBrates == null ? 0 : RUBrates.rate_buy,
 								RUBSaleRate = RUBrates == null ? 0 : RUBrates.rate_sell,
+								CNYBuyRate = CNYrates == null ? 0 : CNYrates.rate_buy,
+								CNYSellRate = CNYrates == null ? 0 : CNYrates.rate_sell,
 								EURUSDBuyRate = EURUSDrates == null ? 0 : EURUSDrates.rate_buy,
 								EURUSDSellRate = EURUSDrates == null ? 0 : EURUSDrates.rate_sell,
 								USDRUBBuyRate = USDRUBrates == null ? 0 : USDRUBrates.rate_buy,
@@ -262,22 +263,24 @@ namespace GreatCurrency.BLL.Services
 
 			foreach (var bankId in tableIds)
 			{
-				var bankcurrencies = listcurrencies.Where(bank => bank.BankId == bankId);
+				var bankcurrencies = listcurrencies.Where(bank => bank.BankId == bankId);			
 
 				var bestBankCurrency = new BestCurrencyDto
 				{
-					USDBuyRate = bankcurrencies.Select(usd => usd.USDBuyRate).Max(),
-					USDSaleRate = bankcurrencies.Where(usd => usd.USDSaleRate > 0).Min(usd => usd.USDSaleRate),
-					EURBuyRate = bankcurrencies.Select(usd => usd.EURBuyRate).Max(),
-					EURSaleRate = bankcurrencies.Where(usd => usd.EURSaleRate > 0).Min(usd => usd.EURSaleRate),
-					RUBBuyRate = bankcurrencies.Select(usd => usd.RUBBuyRate).Max(),
-					RUBSaleRate = bankcurrencies.Where(usd => usd.RUBSaleRate > 0).Min(usd => usd.RUBSaleRate),
-					EURUSDBuyRate = bankcurrencies.Select(eurusd => eurusd.EURUSDBuyRate).Max(),
-					EURUSDSellRate = bankcurrencies.Select(eurusd => eurusd.EURUSDSellRate).Min(),
-					USDRUBBuyRate = bankcurrencies.Select(eurusd => eurusd.USDRUBBuyRate).Max(),
-					USDRUBSellRate = bankcurrencies.Select(eurusd => eurusd.USDRUBSellRate).Min(),
-					EURRUBBuyRate = bankcurrencies.Select(eurusd => eurusd.EURRUBBuyRate).Max(),
-					EURRUBSellRate = bankcurrencies.Select(eurusd => eurusd.EURRUBSellRate).Min(),
+					USDBuyRate = GetMax(bankcurrencies.Select(usd => usd.USDBuyRate)),
+					USDSaleRate = GetMin( (bankcurrencies.Where(usd => usd.USDSaleRate > 0)).Select(usd => usd.USDSaleRate)),
+					EURBuyRate = GetMax(bankcurrencies.Select(eur => eur.EURBuyRate)),
+					EURSaleRate = GetMin((bankcurrencies.Where(eur => eur.EURSaleRate > 0)).Select(eur => eur.EURSaleRate)),
+					RUBBuyRate = GetMax(bankcurrencies.Select(rub => rub.RUBBuyRate)),
+					RUBSaleRate = GetMin((bankcurrencies.Where(rub => rub.RUBSaleRate > 0)).Select(rub => rub.RUBSaleRate)),
+					CNYBuyRate = GetMax(bankcurrencies.Select(cny => cny.CNYBuyRate)),
+					CNYSellRate = GetMin((bankcurrencies.Where(cny => cny.CNYSellRate > 0)).Select(cny => cny.CNYSellRate)),
+					EURUSDBuyRate = GetMax(bankcurrencies.Select(eurusd => eurusd.EURUSDBuyRate)),
+					EURUSDSellRate = GetMin(bankcurrencies.Select(eurusd => eurusd.EURUSDSellRate)),
+					USDRUBBuyRate = GetMax(bankcurrencies.Select(usdrub => usdrub.USDRUBBuyRate)),
+					USDRUBSellRate = GetMin(bankcurrencies.Select(usdrub => usdrub.USDRUBSellRate)),
+					EURRUBBuyRate = GetMax(bankcurrencies.Select(eurrub => eurrub.EURRUBBuyRate)),
+					EURRUBSellRate = GetMin(bankcurrencies.Select(eurrub => eurrub.EURRUBSellRate)),
 					BankId = bankId,
 					CityId = bankcurrencies.Select(cityid => cityid.CityId).First(),
 					RequestId = bankcurrencies.Select(r => r.RequestId).FirstOrDefault()
@@ -285,6 +288,22 @@ namespace GreatCurrency.BLL.Services
 
 				await _bestCurrencyService.AddCurrencyAsync(bestBankCurrency);
 			}
+		}
+
+		private static double GetMax(IEnumerable<double> list)
+		{
+			if (list.Any())			
+				return list.Max();
+
+			else return 0;
+		}
+
+		private static double GetMin(IEnumerable<double> list)
+		{
+			if (list.Any())
+				return list.Min();
+
+			else return 0;
 		}
 	}
 }
