@@ -145,6 +145,42 @@
 						</div>
 					}				
 
+					<div class="statistic_data">Курс сдать CNY был выгодным @Model.Statistic.CNYBuyStatistic% времени</div>
+
+					@if (Model.Statistic.bestCNYBuyRates.Any())
+					{
+						<div class="time_field">
+							<div class="show_times">Время лучших курсов...</div>
+							<div class="statistic_times" style="display:none">
+								@foreach (var time in Model.Statistic.bestCNYBuyRates)
+								{
+									<div class="static_time_field">
+										Максимальный курс с @time.startTime по @time.endTime.
+									</div>
+								}
+								<div class="hidden_times">Свернуть...</div>
+							</div>
+						</div>
+					}
+
+					<div class="statistic_data">Курс купить CNY был выгодным @Model.Statistic.CNYSellStatistic% времени</div>
+
+					@if (Model.Statistic.bestCNYSellRates.Any())
+					{
+						<div class="time_field">
+							<div class="show_times">Время лучших курсов...</div>
+							<div class="statistic_times" style="display:none">
+								@foreach (var time in Model.Statistic.bestCNYSellRates)
+								{
+									<div class="static_time_field">
+										Минимальный курс с @time.startTime по @time.endTime.
+									</div>
+								}
+								<div class="hidden_times">Свернуть...</div>
+							</div>
+						</div>
+					}
+
 				<div class="statistic_data">Курс сдать EUR/USD был выгодным @Model.Statistic.EURUSDBuyStatistic% времени</div>
 
 				@if (Model.Statistic.bestEURUSDBuyRates.Any())

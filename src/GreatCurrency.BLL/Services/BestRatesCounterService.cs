@@ -32,6 +32,8 @@ namespace GreatCurrency.BLL.Services
 			new RateType("EUR Sell", x => x.EURSaleRate, false),
 			new RateType("RUB Buy",  x => x.RUBBuyRate,  true),
 			new RateType("RUB Sell", x => x.RUBSaleRate, false),
+			new RateType("CNY Buy",  x => x.CNYBuyRate,  true),
+			new RateType("CNY Sell", x => x.CNYSellRate, false),
 			new RateType("EURUSD Buy", x => x.EURUSDBuyRate, true),
 			new RateType("EURUSD Sell", x => x.EURUSDSellRate, false),
 			new RateType("USDRUB Buy", x => x.USDRUBBuyRate, true),
@@ -64,6 +66,10 @@ namespace GreatCurrency.BLL.Services
 					bestRubBuyRates = [],
 					RUBSellStatistic = bestByType["RUB Sell"][0].BankId == bankId ? 100 : 0,
 					bestRubSellRates = [],
+					CNYBuyStatistic = bestByType["CNY Buy"][0].BankId == bankId ? 100 : 0,
+					bestCNYBuyRates = [],
+					CNYSellStatistic = bestByType["CNY Sell"][0].BankId == bankId ? 100 : 0,
+					bestCNYSellRates = [],
 					EURUSDBuyStatistic = bestByType["EURUSD Buy"][0].BankId == bankId ? 100 : 0,
 					bestEURUSDBuyRates = [],
 					EURUSDSellStatistic = bestByType["EURUSD Sell"][0].BankId == bankId ? 100 : 0,
@@ -106,6 +112,12 @@ namespace GreatCurrency.BLL.Services
 				RUBSellStatistic = CountStatistic.CountStatic(intervals["RUB Sell"], allTime),
 				bestRubSellRates = intervals["RUB Sell"],
 
+				CNYBuyStatistic = CountStatistic.CountStatic(intervals["CNY Buy"], allTime),
+				bestCNYBuyRates = intervals["CNY Buy"],
+
+				CNYSellStatistic = CountStatistic.CountStatic(intervals["CNY Sell"], allTime),
+				bestCNYSellRates = intervals["CNY Sell"],
+
 				EURUSDBuyStatistic = CountStatistic.CountStatic(intervals["EURUSD Buy"], allTime),
 				bestEURUSDBuyRates = intervals["EURUSD Buy"],
 
@@ -138,11 +150,26 @@ namespace GreatCurrency.BLL.Services
 		RateType cfg,
 		int bankId)
 		{
-			var bestValue = cfg.IsMax
-				? group.Max(cfg.Selector)
-				: group.Min(cfg.Selector);
+			List<BestCurrencyDto> checkList = [];
 
-			var list = group.Where(c => cfg.Selector(c) == bestValue).ToList();
+			var validItems = group
+			.Where(c => cfg.Selector(c) != 0)
+			.ToList();
+
+			if (validItems.Count != 0)
+			{
+				checkList = validItems;
+			}
+			else
+			{
+				checkList = group.ToList();
+			}
+
+			var bestValue = cfg.IsMax
+				? checkList.Max(cfg.Selector)
+				: checkList.Min(cfg.Selector);
+
+			var list = checkList.Where(c => cfg.Selector(c) == bestValue).ToList();
 
 			return list.FirstOrDefault(c => c.BankId == bankId) ?? list[0];
 		}

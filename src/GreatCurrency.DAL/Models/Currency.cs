@@ -17,10 +17,20 @@
         /// </summary>
         public double USDSaleRate { get; set; }
 
-        /// <summary>
-        /// Eur buy currency.
-        /// </summary>
-        public double EURBuyRate { get; set; }
+		/// <summary>
+		/// CNY buy currency.
+		/// </summary>
+		public double CNYBuyRate { get; set; }
+
+		/// <summary>
+		/// CNY sell currency.
+		/// </summary>
+		public double CNYSellRate { get; set; }
+
+		/// <summary>
+		/// Eur buy currency.
+		/// </summary>
+		public double EURBuyRate { get; set; }
 
         /// <summary>
         /// Eur sale currency.

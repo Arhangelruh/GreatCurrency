@@ -110,6 +110,12 @@ namespace GreatCurrency.DAL.Migrations
                     b.Property<int>("BankId")
                         .HasColumnType("integer");
 
+                    b.Property<double>("CNYBuyRate")
+                        .HasColumnType("double precision");
+
+                    b.Property<double>("CNYSellRate")
+                        .HasColumnType("double precision");
+
                     b.Property<int>("CityId")
                         .HasColumnType("integer");
 
@@ -170,6 +176,12 @@ namespace GreatCurrency.DAL.Migrations
                         .HasColumnType("integer");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<double>("CNYBuyRate")
+                        .HasColumnType("double precision");
+
+                    b.Property<double>("CNYSellRate")
+                        .HasColumnType("double precision");
 
                     b.Property<int>("CurrencyServicesId")
                         .HasColumnType("integer");
@@ -269,6 +281,12 @@ namespace GreatCurrency.DAL.Migrations
 
                     b.Property<int>("BankDepartmentId")
                         .HasColumnType("integer");
+
+                    b.Property<double>("CNYBuyRate")
+                        .HasColumnType("double precision");
+
+                    b.Property<double>("CNYSellRate")
+                        .HasColumnType("double precision");
 
                     b.Property<double>("EURBuyRate")
                         .HasColumnType("double precision");

@@ -38,6 +38,16 @@
         public double RUBSaleRate { get; set; }
 
 		/// <summary>
+		/// CNY buy currency.
+		/// </summary>
+		public double CNYBuyRate { get; set; }
+
+		/// <summary>
+		/// CNY sell currency.
+		/// </summary>
+		public double CNYSellRate { get; set; }
+
+		/// <summary>
 		/// EURUSD buy currency.
 		/// </summary>
 		public double EURUSDBuyRate { get; set; }
